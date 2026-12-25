@@ -2,7 +2,7 @@ module.exports = async (req, res) => {
   const fail = (code, message) => res.status(code).json({ error: { message } });
   if (req.method !== 'POST') return fail(405, 'Hanya POST.');
   const key = process.env.GEMINI_API_KEY;
-  if (!key) return fail(500, 'GEMINI_API_KEY belum diatur di Vercel.');
+  if (!key) return fail(500, 'API Key Gemini belum diatur.');
   const path = String(req.query.path || '');
   if (!/^models\/[\w.-]+:(generateContent|embedContent|generateAnswer|createDecision)$/.test(path))
     return fail(400, 'Path tidak diizinkan.');
